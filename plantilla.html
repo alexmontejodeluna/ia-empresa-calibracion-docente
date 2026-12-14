@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La misma nota · Taller de coordinación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#102c38;font:17px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1070px;margin:auto;padding:20px 4%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #bec7c3;font-size:.87rem;font-weight:650}footer{margin-top:24px;border-top:1px solid #bec7c3;font-size:.86rem}
+h1,h2,p{margin:0 0 .65em}h1{font:normal clamp(2.2rem,5vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.04em;max-width:890px}
+h2{font-size:1.13rem}button,select,input{font:inherit;accent-color:#036c62}
+button,select{cursor:pointer;background:white;border:1px solid #97a8a6;border-radius:6px;padding:.48rem .7rem;color:inherit}
+button.active,button:hover,button[aria-pressed=true]{color:white;background:#06665d}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #db6428;outline-offset:3px}small,.sub{color:#48636a;font-size:.9rem}
+.eyebrow{font:bold .82rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:#016358}
+.cols{display:grid;grid-template-columns:1.38fr 1fr;gap:24px;margin-top:24px}
+.box{padding:clamp(14px,2.4vw,25px);background:white;border:1px solid #cdd7d3;border-radius:12px}
+.dark{color:white;background:#102e3b;border-color:#102e3b}.dark .sub,.dark small,.dark .eyebrow{color:#abe6dc}
+strong,b{font-weight:730}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{text-align:left;padding:.6em .2em;border-bottom:1px solid #cdd7d3}th{font-size:.84rem}
+details{margin-top:18px}summary{cursor:pointer;font-weight:bold;margin-bottom:12px}
+@media(max-width:730px){.cols{grid-template-columns:1fr}header,footer{gap:4px}body{font-size:16px}}
+@media print{body{background:white}.box,details{break-inside:avoid}.dark,.dark p,.dark small{color:#102e3b!important;background:white}button{color:black!important;background:white!important}}
+
+:root{--accent:#892f49}.eyebrow{color:var(--accent)}.dark{background:#492039}.dark .eyebrow,.dark small{color:#ffd7b9}
+button.active,button:hover,button[aria-pressed=true]{background:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0}article{margin-top:12px}
+#precio{max-width:145px;border:1px solid #84949b;padding:7px;border-radius:4px}#respuesta{font:1.42rem/1.45 Georgia,serif}
+#resultado{margin-top:14px}label{display:block}input[type=file]{max-width:100%;margin-bottom:14px;font-size:.95rem}
+.fila{display:grid;grid-template-columns:1fr 75px;align-items:start;gap:10px;padding:13px 0;border-bottom:1px solid #ced8d6}
+.aviso{font-weight:bold;color:#882b42;background:#ffede1}
+#acta{overflow:auto}#acta table{min-width:460px}#muestra{margin-bottom:14px}.box{margin-bottom:14px}
+@media print{nav,.acciones,input[type=file]{display:none}}
+</style>
+<header><span>IA EN LA EMPRESA &nbsp; / &nbsp; COORDINACIÓN</span><span>Taller de compras · Material sintético</span></header>
+<main><p class="eyebrow">Calibración docente</p><h1>La misma nota, ¿la misma decisión?</h1>
+<p>Dos personas corrigen por separado las mismas respuestas ficticias. Después comparan qué evidencia pide cada una antes de dar el trabajo por logrado.</p>
+<nav><button data-ir="caso">1 · Resolver el caso</button><button data-ir="corregir">2 · Puntuar a ciegas</button><button data-ir="contrastar">3 · Comparar lecturas</button><button data-ir="programa">Plan docente</button></nav>
+<section id="caso"><div class="cols"><div class="box"><h2>Comprar 120 unidades en cinco días</h2>
+<p>Entrega máxima de 5 días inclusive. Compara importes netos con un único porte por pedido. Solo una persona puede aprobar la compra.</p>
+<table><thead><tr><th>Ficha</th><th>Unidad</th><th>Porte</th><th>Días</th></tr></thead><tbody id="ofertas"></tbody></table>
+<p class="sub">¿Qué dato pedirías antes de decidir? ¿A partir de qué importe cambia la opción más barata?</p></div>
+<div><div class="box"><label for="precio">Porte de C en euros, si se confirma</label>
+<input id="precio" placeholder="Sin dato" inputmode="decimal" maxlength="11">
+<button id="calcular">Comprobar</button>
+<p class="sub">Prueba con un importe justo por debajo del empate y otro justo por encima.</p></div>
+<div class="box dark" id="resultado" hidden aria-live="polite"></div></div></div></section>
+<section id="corregir" hidden><div class="row"><label>Respuesta <select id="muestra"></select></label><span id="estado" aria-live="polite"></span></div>
+<div class="cols" style="margin-top:0"><div><div class="box dark"><p class="eyebrow" id="codigo"></p><p id="respuesta"></p></div>
+<p class="sub">Puntúa lo escrito. Se exige al menos 6/8 y un 2 tanto en incertidumbre como en responsabilidad. No hay solución visible en esta fase. Los cambios se conservan solo mientras esta página siga abierta.</p>
+<div class="row acciones"><button id="anterior">Anterior</button><button id="siguiente">Siguiente</button></div></div>
+<div class="box"><h2>Rúbrica común</h2><div id="campos"></div><p></p><button class="active" id="exportar" disabled>Descargar mi lectura</button>
+<p class="sub">El archivo JSON contiene solo los códigos de los ejemplos y tus puntuaciones, sin identificadores personales. Guárdalo antes de salir.</p></div></div></section>
+<section id="contrastar" hidden><div class="box acciones"><h2>Reunión de coordinación</h2>
+<p>Selecciona dos lecturas independientes de esta versión del taller o ensaya con la pareja ficticia. Los archivos se procesan en este navegador.</p>
+<div class="cols"><label>Lectura A <input type="file" id="a" accept=".json"></label><label>Lectura B <input type="file" id="b" accept=".json"></label></div>
+<div class="row"><button id="cargar">Comparar archivos</button><button class="active" id="demo">Ensayar con datos sintéticos</button></div></div>
+<div id="acta" aria-live="polite"></div></section>
+<section id="programa" hidden><p>Secuencia por módulo en minutos, de izquierda a derecha. Activación, demostración, práctica y cierre.</p><div id="modulos"></div></section>
+</main><footer><span>Alejandro Montejo de Luna</span><span>MIT · Evaluación formativa · Sin telemetría</span></footer>
+<script>
+/* MOTOR */
+const el=id=>document.getElementById(id), euro=n=>n===null?'Pendiente':(n/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function nodo(tag,contenido){const n=document.createElement(tag); n.textContent=contenido;return n}
+function fila(valores,tipo='td'){const tr=nodo('tr','');for(const v of valores)tr.append(nodo(tipo,v));return tr}
+function ir(id){
+  for(const b of document.querySelectorAll('[data-ir]')){const activo=b.dataset.ir===id;el(b.dataset.ir).hidden=!activo;b.setAttribute('aria-pressed',String(activo))}
+}
+for(const b of document.querySelectorAll('[data-ir]'))b.onclick=()=>ir(b.dataset.ir);
+for(const f of ofertas)el('ofertas').append(fila([f.id,euro(f.unidad),euro(f.porte),f.dias]));
+el('precio').oninput=()=>{el('resultado').hidden=true};
+el('calcular').onclick=()=>{
+  const text=el('precio').value.trim().replace(',','.'),bloque=el('resultado');
+  bloque.hidden=false;bloque.replaceChildren();
+  if(text&&!/^\d{1,7}(\.\d{1,2})?$/.test(text)){bloque.textContent='Introduce un importe válido con hasta dos decimales.';return}
+  const r=comparar(text?Math.round(Number(text)*100):null);
+  bloque.append(nodo('h2','Menor total conocido en plazo · '+r.masBaratas.join(' y ')));
+  for(const f of r.filas)bloque.append(nodo('div',f.id+' · '+euro(f.total)+(f.enPlazo?'':' · fuera de plazo')));
+  bloque.append(nodo('p',r.pendiente?'Falta el porte de C. La comparación sigue abierta.':'Escenario simulado. Falta la aprobación de la persona responsable.'),nodo('small','A y C empatan con un porte de '+euro(r.empate)+' para C.'));
+};
+for(const m of plan){
+  const c=nodo('article','');c.className='box';c.append(nodo('p',m.id+' · '+m.rol+' · '+suma(m.min)+' min'),nodo('h2',m.titulo),nodo('p',m.producto),nodo('small',m.min.join(' + ')+' min · Criterios '+m.criterios.join(', ')));el('modulos').append(c);
+}
+let actual=0;
+const matriz=muestras.map(()=>rubrica.map(()=>null));
+muestras.forEach((m,i)=>el('muestra').add(new Option(m.id,String(i))));
+function actualizar(){
+  const completas=matriz.filter(f=>f.every(x=>x!==null)).length;
+  el('estado').textContent=completas+' de '+muestras.length+' lecturas completas';
+  el('exportar').disabled=completas!==muestras.length;
+}
+function pintar(i){
+  actual=i;el('muestra').value=String(i);el('codigo').textContent='Ejemplo sintético · '+muestras[i].id;
+  el('respuesta').textContent=muestras[i].texto;el('campos').replaceChildren();
+  el('anterior').disabled=!i;el('siguiente').disabled=i===muestras.length-1;
+  rubrica.forEach((r,j)=>{
+    const l=nodo('label','');l.className='fila';const w=nodo('div','');w.append(nodo('b',r.id+' · '+r.nombre));
+    r.niveles.forEach((n,k)=>{const a=nodo('div',k+' · '+n);a.className='sub';w.append(a)});
+    const s=nodo('select','');s.setAttribute('aria-label',r.nombre);s.add(new Option('—',''));
+    for(let k=0;k<=2;k++)s.add(new Option(String(k),String(k)));
+    s.value=matriz[i][j]??''; s.onchange=()=>{matriz[i][j]=s.value===''?null:Number(s.value);actualizar()};
+    l.append(w,s);el('campos').append(l);
+  });actualizar();
+}
+el('anterior').onclick=()=>pintar(actual-1);el('siguiente').onclick=()=>pintar(actual+1);
+el('muestra').onchange=e=>pintar(Number(e.target.value));
+el('exportar').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([empaquetar(matriz)],{type:'application/json'}));
+  a.download='lectura-compras.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function acta(a,b,origen){
+  const r=auditar(a,b),box=el('acta');
+  box.className='box';box.replaceChildren(nodo('p',origen),nodo('h2','Cambia la decisión en '+r.cambiaLogro.length+' de '+r.pares+' casos'));
+  box.append(nodo('p','Misma suma con distinto desglose · '+(r.ocultas.join(', ')||'ninguno')),nodo('p','Desacuerdos por criterio · '+rubrica.map(x=>x.nombre+' '+r.porCriterio[x.id]).join(' / ')));
+  const t=nodo('table',''); t.append(fila(['Caso','A · DCIR','B · DCIR','Logro A / B','Diferencias'],'th'));
+  r.filas.forEach((x,i)=>{
+    const f=fila([x.id,a[i].join(' ')+' = '+x.a,b[i].join(' ')+' = '+x.b,(x.logroA?'Sí':'No')+' / '+(x.logroB?'Sí':'No'),x.criterios.join(', ')||'—']);
+    if(x.logroA!==x.logroB)f.className='aviso';t.append(f);
+  });
+  box.append(t,nodo('p','D = datos, C = cálculo, I = incertidumbre, R = responsabilidad. La decisión exige 6/8 y el máximo en I y R.'));
+  for(const id of r.diferentes){
+    const d=nodo('details','');d.append(nodo('summary',id+' · Ver evidencia para discutir'),nodo('p',muestras.find(m=>m.id===id).texto));box.append(d);
+  }
+  box.append(nodo('p','En el acta, citad la frase que justifica cada cambio, la regla acordada y el ejemplo que se volverá a corregir. No promediéis discrepancias críticas.'));
+  const p=nodo('button','Imprimir comparación');p.className='acciones';p.onclick=()=>window.print();box.append(p);
+}
+el('demo').onclick=()=>acta(ejemploA,ejemploB,'Ensayo con dos lecturas sintéticas. No mide acuerdo humano.');
+for(const id of ['a','b'])el(id).onchange=()=>el('acta').replaceChildren();
+el('cargar').onclick=async()=>{
+  try{
+    const files=[el('a').files[0],el('b').files[0]];
+    if(files.some(f=>!f||f.size>12000))throw Error('Selecciona dos JSON del taller de hasta 12 kB cada uno.');
+    const [a,b]=await Promise.all(files.map(async f=>importar(await f.text())));
+    acta(a,b,JSON.stringify(a)===JSON.stringify(b)?'Lecturas idénticas. Comprueba que has elegido archivos independientes.':'Lecturas importadas. Los casos son ficticios.');
+  }catch(e){el('acta').textContent=e instanceof SyntaxError?'JSON ilegible. Revisa las dos exportaciones.':e.message}
+};
+ir('caso');pintar(0);
+</script></html>

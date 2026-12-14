@@ -1,0 +1,217 @@
+{
+  "minutos": [
+    120,
+    120,
+    120,
+    120,
+    120
+  ],
+  "horas": 10,
+  "compras": {
+    "filas": [
+      {
+        "id": "A",
+        "base": 100800,
+        "envio": 4500,
+        "total": 105300,
+        "enPlazo": true
+      },
+      {
+        "id": "B",
+        "base": 98400,
+        "envio": 9000,
+        "total": 107400,
+        "enPlazo": true
+      },
+      {
+        "id": "C",
+        "base": 97200,
+        "envio": null,
+        "total": null,
+        "enPlazo": true
+      },
+      {
+        "id": "D",
+        "base": 94800,
+        "envio": 3500,
+        "total": 98300,
+        "enPlazo": false
+      }
+    ],
+    "masBaratas": [
+      "A"
+    ],
+    "empate": 8100,
+    "pendiente": true
+  },
+  "frontera": [
+    {
+      "porte": 8099,
+      "mejores": [
+        "C"
+      ]
+    },
+    {
+      "porte": 8100,
+      "mejores": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "porte": 8101,
+      "mejores": [
+        "A"
+      ]
+    }
+  ],
+  "simulacion": {
+    "pares": 12,
+    "porCriterio": {
+      "D": 1,
+      "C": 2,
+      "I": 4,
+      "R": 2
+    },
+    "diferentes": [
+      "P01",
+      "P04",
+      "P05",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11"
+    ],
+    "mismoTotal": [
+      "P01",
+      "P02",
+      "P03",
+      "P06",
+      "P12"
+    ],
+    "ocultas": [
+      "P01"
+    ],
+    "cambiaLogro": [
+      "P01",
+      "P09",
+      "P11"
+    ],
+    "filas": [
+      {
+        "id": "P01",
+        "a": 6,
+        "b": 6,
+        "logroA": true,
+        "logroB": false,
+        "criterios": [
+          "D",
+          "I"
+        ]
+      },
+      {
+        "id": "P02",
+        "a": 8,
+        "b": 8,
+        "logroA": true,
+        "logroB": true,
+        "criterios": []
+      },
+      {
+        "id": "P03",
+        "a": 0,
+        "b": 0,
+        "logroA": false,
+        "logroB": false,
+        "criterios": []
+      },
+      {
+        "id": "P04",
+        "a": 6,
+        "b": 7,
+        "logroA": false,
+        "logroB": false,
+        "criterios": [
+          "I"
+        ]
+      },
+      {
+        "id": "P05",
+        "a": 4,
+        "b": 5,
+        "logroA": false,
+        "logroB": false,
+        "criterios": [
+          "I"
+        ]
+      },
+      {
+        "id": "P06",
+        "a": 6,
+        "b": 6,
+        "logroA": true,
+        "logroB": true,
+        "criterios": []
+      },
+      {
+        "id": "P07",
+        "a": 6,
+        "b": 5,
+        "logroA": false,
+        "logroB": false,
+        "criterios": [
+          "R"
+        ]
+      },
+      {
+        "id": "P08",
+        "a": 2,
+        "b": 1,
+        "logroA": false,
+        "logroB": false,
+        "criterios": [
+          "I"
+        ]
+      },
+      {
+        "id": "P09",
+        "a": 7,
+        "b": 8,
+        "logroA": false,
+        "logroB": true,
+        "criterios": [
+          "R"
+        ]
+      },
+      {
+        "id": "P10",
+        "a": 4,
+        "b": 3,
+        "logroA": false,
+        "logroB": false,
+        "criterios": [
+          "C"
+        ]
+      },
+      {
+        "id": "P11",
+        "a": 6,
+        "b": 5,
+        "logroA": true,
+        "logroB": false,
+        "criterios": [
+          "C"
+        ]
+      },
+      {
+        "id": "P12",
+        "a": 6,
+        "b": 6,
+        "logroA": false,
+        "logroB": false,
+        "criterios": []
+      }
+    ]
+  }
+}
