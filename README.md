@@ -5,7 +5,9 @@
 
 **Dos docentes dan un 6/8. Solo uno considera logrado el objetivo.** El ejemplo sirve para ensayar una reunión de coordinación antes de que dos grupos reciban instrucciones distintas. El material incluye un programa de 10 horas, un caso de compras para trabajar con Claude o en papel, una rúbrica y una herramienta local para contrastar dos correcciones independientes.
 
-**[Abrir el taller en el navegador](https://alexmontejodeluna.github.io/ia-empresa-calibracion-docente/)**
+**[Abrir el taller en el navegador](https://alexmontejodeluna.github.io/ia-empresa-calibracion-docente/)** · **[Ficha imprimible y solución (PDF)](FICHA-CALIBRACION.pdf)**
+
+Para corregir en equipo, reparte la primera página y reserva la segunda para contrastar las dos lecturas de P01.
 
 Para una demostración, elige **3 · Comparar lecturas → Ensayar con datos sintéticos**. Busca P01 y pregunta qué evidencia falta para que ambas lecturas den por logrado el objetivo.
 
